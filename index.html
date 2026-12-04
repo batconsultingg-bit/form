@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Заявка на консультацию — BAT Consulting</title>
+<title>BAT Consulting — Поступление за рубеж без посредников</title>
+<meta name="description" content="Авторская методика поступления за рубеж: подавай документы сам, сразу в несколько стран, с личным куратором рядом. Один раз оплатил — пользуешься, пока не поступишь." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
@@ -45,11 +46,9 @@
   img { max-width: 100%; display: block; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .wrap-narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
 
   ::selection { background: var(--accent); color: var(--bg); }
-
-  section { padding: 88px 0; border-bottom: 1px solid var(--border-soft); }
-  section:last-of-type { border-bottom: none; }
 
   /* ---------- Nav ---------- */
   header.site-nav {
@@ -78,6 +77,135 @@
     padding: 10px 20px; border-radius: 999px; transition: background .2s, transform .15s;
   }
   .nav-cta:hover { background: var(--accent-soft); transform: translateY(-1px); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 96px 0 72px; position: relative; }
+  .eyebrow-line {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--accent-soft); font-size: 13px; font-weight: 600; margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.08; letter-spacing: -1px; max-width: 15ch; color: var(--text);
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-soft); font-weight: 500; }
+  .hero-sub {
+    margin-top: 26px; font-size: 18px; line-height: 1.65; color: var(--text-muted);
+    max-width: 46ch;
+  }
+  .hero-actions { margin-top: 38px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--bg); font-weight: 700; font-size: 15px;
+    padding: 16px 30px; border-radius: 999px; border: none; cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 8px 28px rgba(255,255,255,0.22);
+  }
+  .btn-primary:hover { background: var(--accent-soft); transform: translateY(-2px); }
+  .hero-note { font-size: 13.5px; color: var(--text-faint); }
+
+  .hero-strip {
+    margin-top: 76px; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .hero-strip-item { padding: 26px 28px; border-right: 1px solid var(--border-soft); }
+  .hero-strip-item:last-child { border-right: none; }
+  .hero-strip-num { font-family: var(--serif); font-size: 26px; color: var(--accent-soft); font-weight: 600; }
+  .hero-strip-label { margin-top: 6px; font-size: 13.5px; color: var(--text-muted); line-height: 1.4; }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 88px 0; border-bottom: 1px solid var(--border-soft); }
+  section:last-of-type { border-bottom: none; }
+  .section-head { max-width: 640px; margin-bottom: 52px; }
+  .section-tag { color: var(--accent-soft); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+  .section-head h2 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2; letter-spacing: -0.5px;
+  }
+  .section-head p { margin-top: 16px; font-size: 16.5px; line-height: 1.65; color: var(--text-muted); }
+
+  /* ---------- Compare ---------- */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden;
+  }
+  .compare-col { padding: 36px 34px; }
+  .compare-col + .compare-col { border-left: 1px solid var(--border-soft); }
+  .compare-col.bad { background: rgba(255,255,255,0.015); }
+  .compare-col.good { background: linear-gradient(180deg, rgba(111,163,224,0.08), transparent 60%); }
+  .compare-label { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; margin-bottom: 18px; }
+  .compare-col.bad .compare-label { color: var(--text-faint); }
+  .compare-col.good .compare-label { color: var(--accent-soft); }
+  .compare-col p { font-size: 15.5px; line-height: 1.65; color: var(--text-muted); }
+  .compare-col.good p { color: var(--text); }
+
+  /* ---------- Feature rows ---------- */
+  .feature-rows { display: flex; flex-direction: column; }
+  .feature-row {
+    display: grid; grid-template-columns: 90px 1fr; gap: 28px;
+    padding: 34px 0; border-top: 1px solid var(--border-soft);
+  }
+  .feature-rows .feature-row:first-child { border-top: none; }
+  .feature-row-num { font-family: var(--serif); font-size: 34px; color: var(--accent); font-weight: 500; opacity: .85; }
+  .feature-row h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .feature-row p { font-size: 15.5px; line-height: 1.65; color: var(--text-muted); max-width: 56ch; }
+
+  /* ---------- Toolkit ---------- */
+  .toolkit { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .toolkit-item { display: flex; gap: 18px; }
+  .toolkit-icon {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px;
+    background: var(--accent-glow); border: 1px solid rgba(111,163,224,0.35);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toolkit-icon svg { width: 20px; height: 20px; stroke: var(--accent-soft); }
+  .toolkit-item h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+  .toolkit-item p { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+
+  /* ---------- Curator ---------- */
+  .curator { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .curator blockquote {
+    font-family: var(--serif); font-size: clamp(22px, 3vw, 30px); line-height: 1.42;
+    font-weight: 500; color: var(--text); letter-spacing: -0.3px;
+  }
+  .curator blockquote span { color: var(--accent-soft); font-style: italic; }
+  .curator-side { border-left: 1px solid var(--border-soft); padding-left: 36px; }
+  .curator-side p { font-size: 15.5px; line-height: 1.7; color: var(--text-muted); }
+  .curator-side p + p { margin-top: 18px; }
+
+  /* ---------- Fit checklist ---------- */
+  .fit-list { display: flex; flex-direction: column; gap: 0; }
+  .fit-item {
+    display: grid; grid-template-columns: 28px 1fr; gap: 18px;
+    padding: 22px 0; border-top: 1px solid var(--border-soft);
+  }
+  .fit-list .fit-item:first-child { border-top: none; }
+  .fit-check {
+    width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .fit-check svg { width: 12px; height: 12px; stroke: var(--accent-soft); }
+  .fit-item p { font-size: 16px; line-height: 1.6; color: var(--text); }
+
+  /* ---------- Urgency ---------- */
+  .urgency { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .urgency-visual {
+    border: 1px solid var(--border-soft); border-radius: 4px; padding: 34px;
+    background: linear-gradient(160deg, rgba(111,163,224,0.08), transparent 70%);
+  }
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content:''; position:absolute; left:6px; top:4px; bottom:4px; width:1px; background: var(--border-soft); }
+  .timeline-step { position: relative; padding-bottom: 26px; }
+  .timeline-step:last-child { padding-bottom: 0; }
+  .timeline-step::before {
+    content:''; position:absolute; left:-26px; top:4px; width:9px; height:9px; border-radius:50%;
+    background: var(--accent); box-shadow: 0 0 0 4px rgba(255,255,255,0.18);
+  }
+  .timeline-step h4 { font-size: 14.5px; font-weight: 700; color: var(--accent-soft); margin-bottom: 4px; }
+  .timeline-step p { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+  .urgency-text p { font-size: 16.5px; line-height: 1.7; color: var(--text-muted); }
+  .urgency-text p + p { margin-top: 18px; }
+  .urgency-text strong { color: var(--text); font-weight: 700; }
 
   /* ---------- Final CTA / form ---------- */
   .final-cta { padding-top: 88px; }
@@ -150,10 +278,23 @@
   footer .footer-tag { font-size: 13px; color: var(--text-faint); }
 
   @media (max-width: 860px) {
+    .hero-strip { grid-template-columns: 1fr; }
+    .hero-strip-item { border-right: none; border-bottom: 1px solid var(--border-soft); }
+    .hero-strip-item:last-child { border-bottom: none; }
+    .compare { grid-template-columns: 1fr; }
+    .compare-col + .compare-col { border-left: none; border-top: 1px solid var(--border-soft); }
+    .toolkit { grid-template-columns: 1fr; }
+    .curator { grid-template-columns: 1fr; gap: 32px; }
+    .curator-side { border-left: none; border-top: 1px solid var(--border-soft); padding-left: 0; padding-top: 28px; }
+    .urgency { grid-template-columns: 1fr; gap: 36px; }
     .final-grid { grid-template-columns: 1fr; }
+    .brand-sub { display: none; }
   }
   @media (max-width: 520px) {
+    .hero { padding: 56px 0 48px; }
     section { padding: 60px 0; }
+    .feature-row { grid-template-columns: 46px 1fr; gap: 16px; }
+    .feature-row-num { font-size: 26px; }
     .card { padding: 28px 22px 32px; }
     .form-row-2 { grid-template-columns: 1fr; }
   }
@@ -169,10 +310,205 @@
           <div class="brand-name">BAT Consulting</div>
         </div>
       </div>
+      <a href="#form" class="nav-cta">Заявка</a>
     </div>
   </header>
 
   <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow-line">Поступление за рубеж</p>
+        <h1>Забудь про посредников <br>твоё поступление <em>в твоих руках</em></h1>
+        <p class="hero-sub">Авторская методика вместо консультанта с чужими интересами. Ты сам выбираешь университет, сам подаёшь документы и понимаешь каждый шаг — рядом только куратор, который уже прошёл этот путь.</p>
+        <div class="hero-actions">
+          <a href="#form" class="btn-primary">Получить бесплатную консультацию</a>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-strip-item">
+            <div class="hero-strip-num">1 оплата</div>
+            <div class="hero-strip-label">Неограниченное количество попыток поступления по одной методике</div>
+          </div>
+          <div class="hero-strip-item">
+            <div class="hero-strip-num">Несколько стран</div>
+            <div class="hero-strip-label">Подаёшь документы параллельно, а не ждёшь ответа из одного вуза</div>
+          </div>
+          <div class="hero-strip-item">
+            <div class="hero-strip-num">Личный куратор</div>
+            <div class="hero-strip-label">Отвечает по делу, а не отправляет «гуглить самому»</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">О компании BAT</p>
+          <h2>Мы не ведём тебя за руку в чужие интересы</h2>
+          <p>Некоторые консалтинговые компании имеют договорённости с конкретными университетами и получают комиссию за каждого студента. Их задача — не найти тебе лучший вариант, а привести туда, где выгоднее им.</p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-col bad">
+            <div class="compare-label">Как работают посредники</div>
+            <p>Партнёрские вузы приносят комиссию, поэтому тебя ведут туда, где выгоднее агентству — а не туда, где лучше тебе. Ты не всегда понимаешь, почему выбран именно этот вариант, и не участвуешь в самом процессе.</p>
+          </div>
+          <div class="compare-col good">
+            <div class="compare-label">Как работает BAT</div>
+            <p>Авторская методика даёт тебе полный контроль над поступлением. Ты сам выбираешь университет и сам подаёшь документы, а куратор рядом — помогает в моментах, которые пока непонятны.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="system">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">Почему это не «поступление в один вуз»</p>
+          <h2>Один раз оплатил — пользуешься, пока не поступишь</h2>
+        </div>
+
+        <div class="feature-rows">
+          <div class="feature-row">
+            <div class="feature-row-num">01</div>
+            <div>
+              <h3>Несколько стран параллельно</h3>
+              <p>Ты не ограничен одной страной и одной попыткой. Можно параллельно подавать документы сразу в несколько стран — и увеличить свои шансы на поступление в разы.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-row-num">02</div>
+            <div>
+              <h3>Запасной вариант на случай отказа</h3>
+              <p>Если в одной стране отказали в визе, у тебя уже готовы запасные варианты в других странах — не нужно начинать всё заново.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-row-num">03</div>
+            <div>
+              <h3>Без ограничения по попыткам</h3>
+              <p>Одна методика — неограниченное количество попыток. Ты платишь один раз и используешь систему столько раз, сколько нужно, пока не поступишь.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">Не курс с видео</p>
+          <h2>Система, которая ведёт тебя за руку</h2>
+          <p>Большинство «гайдов по поступлению» — это общие советы, которые можно найти в интернете бесплатно. Внутри BAT — не теория, а готовые инструменты.</p>
+        </div>
+
+        <div class="toolkit">
+          <div class="toolkit-item">
+            <div class="toolkit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div>
+              <h3>Пошаговые видео-инструкции</h3>
+              <p>На каждом этапе — от выбора вуза до подачи документов.</p>
+            </div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>
+            </div>
+            <div>
+              <h3>Шаблоны писем и резюме</h3>
+              <p>Мотивационные письма и резюме, которые уже сработали у реальных студентов.</p>
+            </div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <h3>Чек-листы документов по странам</h3>
+              <p>Под конкретную страну — ничего не забудешь и не подашь неполный пакет.</p>
+            </div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg>
+            </div>
+            <div>
+              <h3>Разбор частых причин отказа</h3>
+              <p>Знаешь заранее, что именно проверяют приёмные комиссии.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curator">
+      <div class="wrap">
+        <div class="curator">
+          <blockquote>«Написал — получил ответ. Не через неделю, а быстро, по делу, <span>без «гугли сам».</span>»</blockquote>
+          <div class="curator-side">
+            <p>Пока другие штудируют форумы и группы в Telegram в поисках ответов, у тебя есть куратор, который уже прошёл этот путь с десятками студентов.</p>
+            <p>Ты не остаёшься один на один с бумагами, дедлайнами и незнакомой системой — рядом человек, который отвечает по делу.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fit">
+      <div class="wrap-narrow">
+        <div class="section-head">
+          <p class="section-tag">Тебе подходит, если</p>
+          <h2>Чем раньше начнёшь, тем больше вариантов остаётся</h2>
+        </div>
+
+        <div class="fit-list">
+          <div class="fit-item">
+            <div class="fit-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <p>Ты учишься в 11 классе или на любом курсе университета и планируешь поступление за рубеж.</p>
+          </div>
+          <div class="fit-item">
+            <div class="fit-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <p>У тебя средние или хорошие оценки — методика показывает, как усилить заявку тем, что у тебя уже есть.</p>
+          </div>
+          <div class="fit-item">
+            <div class="fit-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <p>Ты хочешь понимать процесс, а не слепо доверять человеку, который «просто отправит документы».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timing">
+      <div class="wrap">
+        <div class="urgency">
+          <div class="urgency-text">
+            <p class="section-tag">Почему важно начать заранее</p>
+            <h2 style="font-family:var(--serif); font-weight:600; font-size:clamp(26px,3.6vw,34px); line-height:1.25; letter-spacing:-0.4px; margin-bottom:18px;">У каждой страны свои сроки подачи документов</h2>
+            <p>Чем ближе дедлайн, тем меньше вузов остаётся в списке доступных вариантов.</p>
+            <p>Начав <strong>за 6–8 месяцев</strong> до желаемого начала учёбы, ты успеваешь подать сразу в несколько стран — и не зависишь от одного результата.</p>
+          </div>
+          <div class="urgency-visual">
+            <div class="timeline">
+              <div class="timeline-step">
+                <h4>Сейчас</h4>
+                <p>Бесплатная консультация, выбор стран и вузов, разбор твоей текущей заявки.</p>
+              </div>
+              <div class="timeline-step">
+                <h4>6–8 месяцев до старта</h4>
+                <p>Параллельная подготовка документов сразу в несколько стран, пока список вузов ещё открыт.</p>
+              </div>
+              <div class="timeline-step">
+                <h4>Ближе к дедлайну</h4>
+                <p>Меньше вузов принимают заявки — и меньше пространства для манёвра, если что-то пошло не так.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="final-cta" id="form">
       <div class="wrap">
         <div class="final-grid">
@@ -219,6 +555,11 @@
                   <label for="grade">Класс / курс</label>
                   <input type="text" id="grade" placeholder="11 класс / 2 курс" required />
                 </div>
+              </div>
+
+              <div class="form-group">
+                <label for="promo">Промокод <span class="optional-tag">(если есть)</span></label>
+                <input type="text" id="promo" placeholder="Введите промокод" maxlength="40" autocomplete="off" />
               </div>
 
               <div class="form-group">
@@ -274,6 +615,7 @@
         'Страна': document.getElementById('country').value,
         'Бюджет': document.getElementById('budget').value,
         'IELTS / язык': document.getElementById('ielts').value,
+        'Промокод': document.getElementById('promo').value.trim(),
         'Источник': 'Сайт'
       };
 
