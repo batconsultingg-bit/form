@@ -261,7 +261,7 @@
     </div>
   </footer>
 
-  <script>
+  <!-- <script>
     document.getElementById('batForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -300,7 +300,61 @@
         setTimeout(() => { btn.textContent = originalText; btn.style.background = ''; btn.disabled = false; }, 4000);
       }, 500);
     });
-  </script>
+  </script> -->
+
+ <script>
+  document.getElementById('batForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const originalText = btn.textContent;
+    btn.textContent = 'Отправляем...';
+    btn.disabled = true;
+
+    const phone = document.getElementById('phone').value.trim();
+
+    const data = {
+      'ФИО': document.getElementById('fullname').value.trim(),
+      'Телефон': phone,
+      'WhatsApp': phone,
+      'Возраст': document.getElementById('age').value,
+      'Класс/курс': document.getElementById('grade').value,
+      'Страна': document.getElementById('country').value,
+      'Бюджет': document.getElementById('budget').value,
+      'IELTS / язык': document.getElementById('ielts').value,
+      'Промокод': document.getElementById('promo').value.trim(),
+      'Источник': 'Сайт'
+    };
+
+    const url = 'https://script.google.com/macros/s/AKfycbwAw959NHDMQhFG_Ytn-60ff8sIgXPlSf7MjHfXEf3h3PGClbn1vIg80EavRxfvEM-VJA/exec';
+    const payload = JSON.stringify(data);
+
+    // 1. Сначала пробуем sendBeacon (отправляет в фоне на уровне браузера, не боится закрытия вкладки)
+    const sent = navigator.sendBeacon && navigator.sendBeacon(url, payload);
+
+    // 2. Если браузер старый и sendBeacon не сработал — отправляем через fetch с keepalive: true (и БЕЗ headers!)
+    if (!sent) {
+      fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        body: payload
+      }).catch(() => {});
+    }
+
+    // Пользователю показываем успех сразу через 400 мс — данные уже в очереди браузера
+    setTimeout(() => {
+      btn.textContent = '✅ Заявка отправлена!';
+      btn.style.background = '#16a34a';
+      document.getElementById('batForm').reset();
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }, 400);
+  });
+</script>
 
 </body>
 </html>
